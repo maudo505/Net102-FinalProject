@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Configuration Backups - NetAuto</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div class="layout">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">⌘</span>
+                <div><b>NETAUTO</b><small>CONTROL CENTER</small></div>
+            </div>
+
+            <nav>
+                <a href="/">▦ <span>Dashboard</span></a>
+                <a href="/topology">◎ <span>Network Topology</span></a>
+                <a href="/devices">▣ <span>Devices</span></a>
+
+                <div class="nav-label">CONFIGURATION</div>
+                <a href="/crud/create">＋ <span>Create</span></a>
+                <a href="/crud/read">⌕ <span>Read</span></a>
+                <a href="/crud/update">↻ <span>Update</span></a>
+                <a href="/crud/delete">⌫ <span>Delete</span></a>
+
+                <div class="nav-label">OPERATIONS</div>
+                <a href="/backups">▤ <span>Backups</span></a>
+                <a href="/cli">⌨ <span>CLI Troubleshoot</span></a>
+                <a href="/logs">☷ <span>Activity Logs</span></a>
+            </nav>
+
+            <form method="post" action="/logout" class="logout">
+                <button class="ghost full">↪ Sign out</button>
+            </form>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">NETWORK OPERATIONS / MANAGEMENT</span>
+                    <h1>Configuration Backups</h1>
+                </div>
+                <span class="local-pill"><i></i> LOCAL CONSOLE</span>
+            </header>
+
+            <div class="notice">
+                A backup is created when you run Read, Running configuration.
+                Files are stored locally in the <code>backups</code> folder.
+            </div>
+
+            <div class="panel table-panel">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Device</th>
+                                <th>Backup file</th>
+                                <th>Modified</th>
+                                <th>Size</th>
+                                <th>Download</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for b in backups %}
+                            <tr>
+                                <td>{{ b.device }}</td>
+                                <td>{{ b.filename }}</td>
+                                <td>{{ b.modified }}</td>
+                                <td>{{ b.size }} bytes</td>
+                                <td><a class="text-link" href="/backups/download/{{ b.filename }}">Download ↓</a></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <p class="muted">If the table is empty, no backups have been created yet.</p>
+            </div>
+
+            <footer>NETWORK AUTOMATION CONSOLE <span>Python · Netmiko · Flask</span></footer>
+        </main>
+    </div>
+</body>
+
+</html>

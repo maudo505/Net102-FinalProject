@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Activity Logs - NetAuto</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div class="layout">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">⌘</span>
+                <div><b>NETAUTO</b><small>CONTROL CENTER</small></div>
+            </div>
+
+            <nav>
+                <a href="/">▦ <span>Dashboard</span></a>
+                <a href="/topology">◎ <span>Network Topology</span></a>
+                <a href="/devices">▣ <span>Devices</span></a>
+
+                <div class="nav-label">CONFIGURATION</div>
+                <a href="/crud/create">＋ <span>Create</span></a>
+                <a href="/crud/read">⌕ <span>Read</span></a>
+                <a href="/crud/update">↻ <span>Update</span></a>
+                <a href="/crud/delete">⌫ <span>Delete</span></a>
+
+                <div class="nav-label">OPERATIONS</div>
+                <a href="/backups">▤ <span>Backups</span></a>
+                <a href="/cli">⌨ <span>CLI Troubleshoot</span></a>
+                <a href="/logs">☷ <span>Activity Logs</span></a>
+            </nav>
+
+            <form method="post" action="/logout" class="logout">
+                <button class="ghost full">↪ Sign out</button>
+            </form>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">NETWORK OPERATIONS / MANAGEMENT</span>
+                    <h1>Activity Logs</h1>
+                </div>
+                <span class="local-pill"><i></i> LOCAL CONSOLE</span>
+            </header>
+
+            <div class="panel table-panel">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow">AUDIT TRAIL</span>
+                        <h2>Recent operations</h2>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Operation</th>
+                                <th>Device</th>
+                                <th>Action</th>
+                                <th>Result</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for l in logs %}
+                            <tr>
+                                <td>{{ l.timestamp }}</td>
+                                <td>{{ l.operation }}</td>
+                                <td>{{ l.device }}</td>
+                                <td>{{ l.action }}</td>
+                                <td>
+                                    {% if l.success %}
+                                    <span class="status good">SUCCESS</span>
+                                    {% else %}
+                                    <span class="status bad">FAILED</span>
+                                    {% endif %}
+                                </td>
+                                <td class="details">{{ l.details }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <p class="muted">If the table is empty, no operations have been recorded yet.</p>
+            </div>
+
+            <footer>NETWORK AUTOMATION CONSOLE <span>Python · Netmiko · Flask</span></footer>
+        </main>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Read Configuration - NetAuto</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div class="layout">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">⌘</span>
+                <div><b>NETAUTO</b><small>CONTROL CENTER</small></div>
+            </div>
+
+            <nav>
+                <a href="/">▦ <span>Dashboard</span></a>
+                <a href="/topology">◎ <span>Network Topology</span></a>
+                <a href="/devices">▣ <span>Devices</span></a>
+
+                <div class="nav-label">CONFIGURATION</div>
+                <a href="/crud/create">＋ <span>Create</span></a>
+                <a href="/crud/read">⌕ <span>Read</span></a>
+                <a href="/crud/update">↻ <span>Update</span></a>
+                <a href="/crud/delete">⌫ <span>Delete</span></a>
+
+                <div class="nav-label">OPERATIONS</div>
+                <a href="/backups">▤ <span>Backups</span></a>
+                <a href="/cli">⌨ <span>CLI Troubleshoot</span></a>
+                <a href="/logs">☷ <span>Activity Logs</span></a>
+            </nav>
+
+            <form method="post" action="/logout" class="logout">
+                <button class="ghost full">↪ Sign out</button>
+            </form>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">NETWORK OPERATIONS / MANAGEMENT</span>
+                    <h1>Read Configuration</h1>
+                </div>
+                <span class="local-pill"><i></i> LOCAL CONSOLE</span>
+            </header>
+
+            <div class="crud-layout">
+
+                <!-- Left: input form -->
+                <section class="panel form-panel">
+                    <span class="eyebrow">READ WORKFLOW</span>
+                    <h2>Retrieve device information</h2>
+                    <p class="muted">Select a device and the information you want to read.</p>
+
+                    <form id="crudForm" data-operation="read">
+                        <label>Target device
+                            <select name="device" required>
+                        {% for d in devices %}
+                        <option value="{{ d.name }}">{{ d.name }} - {{ d.host }}</option>
+                        {% endfor %}
+                            </select>
+                        </label>
+
+                        <label>Resource type
+                            <select name="resource" id="resourceSelect" required>
+                                <option value="interfaces">Interface status</option>
+                                <option value="routes">Routing table</option>
+                                <option value="vlans">VLAN database</option>
+                                <option value="running-config">Running configuration + backup</option>
+                                <option value="version">Software version</option>
+                                <option value="users">Local users</option>
+                            </select>
+                        </label>
+
+                        <!-- Fields for the chosen resource are added here by crud.js -->
+                        <div id="dynamicFields"></div>
+
+                        <button class="primary full" type="submit">Read resource →</button>
+                    </form>
+                </section>
+
+                <!-- Right: result from the device -->
+                <section class="panel output-panel">
+                    <div class="output-head">
+                        <div>
+                            <span class="eyebrow">DEVICE RESPONSE</span>
+                            <h2>Execution output</h2>
+                        </div>
+                        <span class="status neutral" id="resultStatus">WAITING</span>
+                    </div>
+                    <pre id="commandOutput" class="terminal">Ready.</pre>
+                    <div id="backupLink"></div>
+                </section>
+            </div>
+
+            <div class="notice warning">
+                Read operations do not change the device. Choosing Running configuration also saves a backup file.
+            </div>
+
+            <footer>NETWORK AUTOMATION CONSOLE <span>Python · Netmiko · Flask</span></footer>
+        </main>
+    </div>
+    <script src="/static/js/crud.js"></script>
+</body>
+
+</html>

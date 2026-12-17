@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CLI Troubleshooting - NetAuto</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div class="layout">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">⌘</span>
+                <div><b>NETAUTO</b><small>CONTROL CENTER</small></div>
+            </div>
+
+            <nav>
+                <a href="/">▦ <span>Dashboard</span></a>
+                <a href="/topology">◎ <span>Network Topology</span></a>
+                <a href="/devices">▣ <span>Devices</span></a>
+
+                <div class="nav-label">CONFIGURATION</div>
+                <a href="/crud/create">＋ <span>Create</span></a>
+                <a href="/crud/read">⌕ <span>Read</span></a>
+                <a href="/crud/update">↻ <span>Update</span></a>
+                <a href="/crud/delete">⌫ <span>Delete</span></a>
+
+                <div class="nav-label">OPERATIONS</div>
+                <a href="/backups">▤ <span>Backups</span></a>
+                <a href="/cli">⌨ <span>CLI Troubleshoot</span></a>
+                <a href="/logs">☷ <span>Activity Logs</span></a>
+            </nav>
+
+            <form method="post" action="/logout" class="logout">
+                <button class="ghost full">↪ Sign out</button>
+            </form>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">NETWORK OPERATIONS / MANAGEMENT</span>
+                    <h1>CLI Troubleshooting</h1>
+                </div>
+                <span class="local-pill"><i></i> LOCAL CONSOLE</span>
+            </header>
+
+            <section class="panel cli-panel">
+                <span class="eyebrow">DEVICE COMMAND LINE</span>
+                <h2>Run diagnostic commands</h2>
+
+                <div class="cli-bar">
+                    <select id="cliDevice">
+                        {% for d in devices %}
+                        <option value="{{ d.name }}">{{ d.name }} - {{ d.host }}</option>
+                        {% endfor %}
+                    </select>
+                    <input id="cliInput" type="text" placeholder="show ip interface brief" autocomplete="off" maxlength="120" spellcheck="false">
+                    <button class="primary" id="cliRun">Run ▸</button>
+                    <button class="ghost" id="cliClear">Clear</button>
+                </div>
+
+                <pre id="cliOut" class="terminal">Ready.</pre>
+                <small id="cliStatus" class="muted"></small>
+            </section>
+
+            <footer>NETWORK AUTOMATION CONSOLE <span>Python · Netmiko · Flask</span></footer>
+        </main>
+    </div>
+    <script src="/static/js/cli.js"></script>
+</body>
+
+</html>

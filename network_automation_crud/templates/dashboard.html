@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Operations Overview - NetAuto</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div class="layout">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">⌘</span>
+                <div><b>NETAUTO</b><small>CONTROL CENTER</small></div>
+            </div>
+
+            <nav>
+                <a href="/">▦ <span>Dashboard</span></a>
+                <a href="/topology">◎ <span>Network Topology</span></a>
+                <a href="/devices">▣ <span>Devices</span></a>
+
+                <div class="nav-label">CONFIGURATION</div>
+                <a href="/crud/create">＋ <span>Create</span></a>
+                <a href="/crud/read">⌕ <span>Read</span></a>
+                <a href="/crud/update">↻ <span>Update</span></a>
+                <a href="/crud/delete">⌫ <span>Delete</span></a>
+
+                <div class="nav-label">OPERATIONS</div>
+                <a href="/backups">▤ <span>Backups</span></a>
+                <a href="/cli">⌨ <span>CLI Troubleshoot</span></a>
+                <a href="/logs">☷ <span>Activity Logs</span></a>
+            </nav>
+
+            <form method="post" action="/logout" class="logout">
+                <button class="ghost full">↪ Sign out</button>
+            </form>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">NETWORK OPERATIONS / MANAGEMENT</span>
+                    <h1>Operations Overview</h1>
+                </div>
+                <span class="local-pill"><i></i> LOCAL CONSOLE</span>
+            </header>
+
+            <section class="welcome">
+                <div>
+                    <span class="eyebrow">SYSTEM OVERVIEW</span>
+                    <h2>Network automation, <em>under control.</em></h2>
+                    <p>Manage your Cisco lab through secure SSH connections and verified configuration workflows.</p>
+                </div>
+                <a class="primary link-btn" href="/topology">View topology ↗</a>
+            </section>
+
+            <section class="stats">
+                <div class="stat"><span>INVENTORY DEVICES</span><strong>{{ stats.total_devices }}</strong><small>Listed in devices.yaml</small></div>
+                <div class="stat"><span>OPERATIONS RUN</span><strong>{{ stats.total_operations }}</strong><small>Recorded activity</small></div>
+                <div class="stat"><span>SUCCESSFUL</span><strong>{{ stats.successful }}</strong><small>Successful actions</small></div>
+                <div class="stat"><span>FAILED</span><strong>{{ stats.failed }}</strong><small>Failed actions</small></div>
+                <div class="stat"><span>ONLINE</span><strong id="stat-online">-</strong><small>SSH port reachable</small></div>
+                <div class="stat"><span>OFFLINE</span><strong id="stat-offline">-</strong><small>No SSH response</small></div>
+            </section>
+
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">MANAGED INFRASTRUCTURE</span>
+                    <h2>Network devices</h2>
+                </div>
+                <div>
+                    <button class="small-btn" id="refresh-status">Refresh status</button>
+                    <a href="/devices" class="text-link">Manage devices →</a>
+                </div>
+            </div>
+
+            <div class="device-grid">
+                {% for d in devices %}
+                <article class="device-card">
+                    <div class="device-top">
+                        <div class="device-symbol">▣</div>
+                        <span class="status neutral" id="status-{{ d.name }}">CHECKING</span>
+                    </div>
+                    <h3>{{ d.name }}</h3>
+                    <p>{{ d.device_type }} · {{ d.host }}</p>
+                    <div class="device-bottom">
+                        <span>SSH · Port {{ d.port }} · <em id="seen-{{ d.name }}">checking...</em></span>
+                        <button class="small-btn test-connection" data-device="{{ d.name }}">Test SSH</button>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">QUICK ACTIONS</span>
+                    <h2>Configuration workflows</h2>
+                </div>
+            </div>
+
+            <div class="quick-grid">
+                <a href="/crud/create"><b class="green">＋</b><strong>Create resource</strong><small>Provision interfaces, VLANs and OSPF</small></a>
+                <a href="/crud/read"><b class="blue">⌕</b><strong>Read device state</strong><small>Inspect interfaces, routes and configs</small></a>
+                <a href="/crud/update"><b class="amber">↻</b><strong>Update configuration</strong><small>Change interface and OSPF settings</small></a>
+                <a href="/crud/delete"><b class="red">⌫</b><strong>Delete resource</strong><small>Remove selected configuration safely</small></a>
+            </div>
+
+            <div id="toast" class="toast" hidden></div>
+
+            <footer>NETWORK AUTOMATION CONSOLE <span>Python · Netmiko · Flask</span></footer>
+        </main>
+    </div>
+    <script src="/static/js/dashboard.js"></script>
+</body>
+
+</html>

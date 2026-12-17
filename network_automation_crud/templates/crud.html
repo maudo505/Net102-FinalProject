@@ -1,0 +1,53 @@
+<!-- {% extends "base.html" %}{% block title %}{{operation|title}} · NetAuto{% endblock %}{% block heading
+%}{{operation|title}} Configuration{% endblock %}{% block content %}
+<div class="crud-layout">
+    <section class="panel form-panel"><span class="eyebrow">{{operation|upper}} WORKFLOW</span>
+        <h2>{{ {'create':'Provision a network resource','read':'Retrieve device information','update':'Modify existing
+            configuration','delete':'Remove a network resource'}[operation] }}</h2>
+        <p class="muted">Select a device and resource type. Only supported, validated operations are available.</p>
+        <form id="crudForm" data-operation="{{operation}}">
+            <label>Target device<select name="device" required>{% for d in devices %}<option value="{{d.name}}">
+                        {{d.name}} — {{d.host}}</option>{% endfor %}</select></label>
+            <label>Resource type<select name="resource" id="resourceSelect" required>
+                    {% if operation=='create' %}<option value="loopback">Loopback interface</option>
+                    <option value="vlan">VLAN</option>
+                    <option value="local-user">Local admin user</option>
+                    <option value="ospf">OSPF network statement</option>
+                    {% elif operation=='read' %}<option value="interfaces">Interface status</option>
+                    <option value="routes">Routing table</option>
+                    <option value="vlans">VLAN database</option>
+                    <option value="running-config">Running configuration + backup</option>
+                    <option value="version">Software version</option>
+                    {% elif operation=='update' %}<option value="interface-description">Interface description</option>
+                    <option value="interface-ip">Interface IP address</option>
+                    <option value="interface-state">Interface state</option>
+                    <option value="ospf-router-id">OSPF router-ID</option>
+                    <option value="ospf-cost">OSPF interface cost</option>
+                    {% else %}<option value="loopback">Loopback interface</option>
+                    <option value="vlan">VLAN</option>
+                    <option value="local-user">Local user</option>
+                    <option value="ospf">OSPF network statement</option>{% endif %}
+                </select></label>
+            <div id="dynamicFields"></div>
+            {% if operation=='delete' %}<label class="confirm-row"><input type="checkbox" name="confirm" required> I
+                confirm that I want to delete this resource.</label>{% endif %}
+            <button class="{{'danger' if operation=='delete' else 'primary'}} full" type="submit">{{operation|title}}
+                resource →</button>
+        </form>
+    </section>
+    <section class="panel output-panel">
+        <div class="output-head">
+            <div><span class="eyebrow">DEVICE RESPONSE</span>
+                <h2>Execution output</h2>
+            </div><span class="status neutral" id="resultStatus">WAITING</span>
+        </div>
+        <pre id="commandOutput"
+            class="terminal">Ready. Select a device and operation to begin.\n\nDevice responses will appear here after execution.</pre>
+        <div id="backupLink"></div>
+    </section>
+</div>
+<div class="notice warning">Configuration changes are sent to the selected device over SSH. Create, Update, and Delete
+    automatically save the running configuration and run a verification show command. Confirm device compatibility
+    before executing.</div>
+{% endblock %}{% block scripts %}
+<script src="{{url_for('static',filename='js/crud.js')}}"></script>{% endblock %} -->

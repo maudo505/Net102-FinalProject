@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in - NetAuto</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="login-body">
+    <form class="login-card" method="post">
+        <div class="brand-icon big">⌘</div>
+        <p class="eyebrow">NETWORK OPERATIONS</p>
+        <h1>Network Automation</h1>
+        <p class="muted">Sign in to your local management console.</p>
+
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="flash error">{{ message }}</div>
+        {% endfor %}
+
+        <label>Dashboard password
+            <input type="password" name="password" required autofocus>
+        </label>
+        <button class="primary full">Sign in →</button>
+        <small class="muted">Set APP_PASSWORD before running the application.</small>
+    </form>
+</body>
+
+</html>
